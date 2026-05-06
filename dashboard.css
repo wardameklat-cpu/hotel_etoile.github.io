@@ -1,0 +1,74 @@
+
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--blue:#1a3a5c;--blue-mid:#2a5a8c;--blue-light:#e8f0f8;--blue-pale:#f0f5fb;--gold:#c9a227;--gold-light:#f5e9c4;--gold-dark:#9b7a10;--cream:#faf8f3;--white:#fff;--text:#1a1a1a;--text-mid:#4a4a4a;--text-muted:#888;--border:#e8e2d5;--radius:12px;--radius-lg:18px;--sidebar:240px}
+        body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+        .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);background:var(--blue);display:flex;flex-direction:column;z-index:100;overflow-y:auto}
+        .sidebar-brand{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+        .brand-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+        .brand-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+        .brand-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:#fff}
+        .brand-sub{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em}
+        .sidebar-nav{flex:1;padding:16px 0}
+        .nav-section{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 20px;margin:16px 0 6px}
+        .nav-link{display:flex;align-items:center;gap:12px;padding:10px 20px;font-size:14px;color:rgba(255,255,255,.7);text-decoration:none;transition:all .2s;border-left:3px solid transparent}
+        .nav-link:hover{background:rgba(255,255,255,.08);color:#fff}
+        .nav-link.active{background:rgba(255,255,255,.12);color:#fff;border-left-color:var(--gold);font-weight:500}
+        .nav-link .ni{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+        .nav-link.active .ni{background:rgba(201,162,39,.2)}
+        .sidebar-bottom{padding:16px 20px;border-top:1px solid rgba(255,255,255,.1)}
+        .admin-profile{display:flex;align-items:center;gap:10px}
+        .ap-avatar{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff}
+        .ap-name{font-size:13px;color:#fff;font-weight:500}.ap-role{font-size:10px;color:rgba(255,255,255,.4)}
+        .ap-logout{margin-left:auto;font-size:15px;opacity:.4;text-decoration:none}.ap-logout:hover{opacity:1}
+        .topbar{position:fixed;top:0;left:var(--sidebar);right:0;height:62px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:50;box-shadow:0 1px 12px rgba(0,0,0,.04)}
+        .topbar-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--blue)}
+        .topbar-right{display:flex;align-items:center;gap:12px}
+        .topbar-badge{padding:5px 12px;background:var(--gold-light);color:var(--gold-dark);border-radius:99px;font-size:12px;font-weight:500}
+        .btn-cron{padding:8px 16px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .2s}
+        .btn-cron:hover{background:var(--blue-mid)}
+        .main{margin-left:var(--sidebar);padding-top:62px}
+        .content{padding:28px 28px 60px}
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+        .stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;display:flex;align-items:center;gap:14px;transition:box-shadow .2s,transform .2s}
+        .stat-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.07);transform:translateY(-2px)}
+        .stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+        .si-blue{background:var(--blue-light)}.si-gold{background:var(--gold-light)}.si-green{background:#eaf3de}.si-purple{background:#f0ebfa}
+        .stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:var(--blue);line-height:1}
+        .stat-label{font-size:12px;color:var(--text-muted);margin-top:3px}
+        .stat-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
+        .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+        .section-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--blue)}
+        .btn-see-all{font-size:13px;color:var(--gold-dark);text-decoration:none;font-weight:500}
+        .btn-see-all:hover{color:var(--gold)}
+        .table-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
+        table{width:100%;border-collapse:collapse}
+        th{padding:12px 16px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);background:var(--cream);border-bottom:1px solid var(--border)}
+        td{padding:12px 16px;font-size:13px;color:var(--text-mid);border-bottom:1px solid var(--border)}
+        tr:last-child td{border-bottom:none}
+        tr:hover td{background:var(--blue-pale)}
+        .status-badge{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600}
+        .sb-confirmed{background:#eaf3de;color:#27ae60}.sb-pending{background:var(--gold-light);color:var(--gold-dark)}.sb-cancelled{background:#fdecea;color:#c0392b}.sb-completed{background:var(--blue-light);color:var(--blue)}
+        .td-ref{font-family:monospace;font-size:12px;color:var(--blue);font-weight:500}
+        .td-amount{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--blue)}
+        .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        .client-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+        .client-row:last-child{border-bottom:none}
+        .cr-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-mid));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+        .cr-name{font-size:13px;font-weight:500;color:var(--text)}
+        .cr-email{font-size:11px;color:var(--text-muted)}
+        .cr-date{margin-left:auto;font-size:11px;color:var(--text-muted)}
+        .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+        .qa-btn{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:all .2s;cursor:pointer}
+        .qa-btn:hover{box-shadow:0 4px 16px rgba(0,0,0,.07);transform:translateY(-1px);border-color:var(--blue)}
+        .qa-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+        .qa-text{font-size:13px;font-weight:500;color:var(--text)}
+        .qa-sub{font-size:11px;color:var(--text-muted)}
+        .cron-banner{background:linear-gradient(135deg,var(--blue),var(--blue-mid));border-radius:var(--radius-lg);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:20px}
+        .cron-text h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#fff;margin-bottom:4px}
+        .cron-text p{font-size:13px;color:rgba(255,255,255,.6)}
+        .btn-cron-white{padding:10px 20px;background:#fff;color:var(--blue);border:none;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+        .btn-cron-white:hover{background:var(--gold-light);color:var(--gold-dark)}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+        .animate{animation:fadeUp .5s ease both}
+        .a1{animation-delay:.05s}.a2{animation-delay:.1s}.a3{animation-delay:.15s}.a4{animation-delay:.2s}
+        @media(max-width:900px){:root{--sidebar:0px}.sidebar{display:none}.stats-grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr 1fr}}

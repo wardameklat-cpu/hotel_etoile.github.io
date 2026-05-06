@@ -1,0 +1,131 @@
+ *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{
+            --blue:#1a3a5c;--blue-mid:#2a5a8c;--blue-light:#e8f0f8;
+            --gold:#c9a227;--gold-light:#fef9ee;--gold-dark:#9b7a10;
+            --cream:#faf8f3;--white:#ffffff;
+            --text:#1a1a1a;--text-mid:#4a4a4a;--text-muted:#888;
+            --border:#e8e2d5;
+            --success-bg:#eaf3de;--success:#3b6d11;
+            --error-bg:#fcebeb;--error:#a32d2d;
+            --radius:12px;--radius-lg:20px;
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text)}
+
+        nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+        .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+        .nav-brand .logo{width:34px;height:34px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px}
+        .nav-brand span{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;color:var(--blue)}
+        .nav-right{display:flex;align-items:center;gap:12px}
+        .nav-link{font-size:14px;color:var(--text-mid);text-decoration:none}
+        .nav-link:hover{color:var(--blue)}
+        .btn-nav{padding:7px 18px;background:var(--blue);border:none;border-radius:8px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;font-weight:500}
+
+        .page-hero{margin-top:68px;background:linear-gradient(135deg,#0d2035,#1a3a5c);padding:40px 5% 36px;position:relative;overflow:hidden}
+        .page-hero::before{content:'';position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:28px 28px}
+        .page-hero-inner{position:relative;z-index:1}
+        .breadcrumb{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:10px;display:flex;gap:6px}
+        .breadcrumb a{color:rgba(255,255,255,.45);text-decoration:none}
+        .page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500;color:#fff;margin-bottom:6px}
+        .page-hero p{font-size:14px;color:rgba(255,255,255,.6)}
+
+        .steps-bar{background:var(--white);border-bottom:1px solid var(--border);padding:16px 5%}
+        .steps-inner{display:flex;align-items:center;max-width:680px;margin:0 auto}
+        .step-item{display:flex;align-items:center;gap:8px;flex:1}
+        .step-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--text-muted);flex-shrink:0;transition:all .3s;background:var(--white)}
+        .step-item.active .step-dot{background:var(--blue);border-color:var(--blue);color:#fff}
+        .step-item.done .step-dot{background:var(--success-bg);border-color:var(--success);color:var(--success)}
+        .step-item span{font-size:13px;color:var(--text-muted);white-space:nowrap}
+        .step-item.active span{color:var(--blue);font-weight:500}
+        .step-item.done span{color:var(--success)}
+        .step-connector{flex:1;height:2px;background:var(--border);margin:0 6px;transition:background .3s}
+        .step-connector.done{background:var(--success)}
+
+        .resa-layout{display:flex;gap:24px;padding:28px 5%;max-width:1100px;margin:0 auto;align-items:flex-start}
+        .resa-form{flex:1;min-width:0}
+        .step-panel{display:none}
+        .step-panel.active{display:block}
+
+        .form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px}
+        .form-card-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--blue);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+        .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .form-grid .full{grid-column:1/-1}
+        .form-group{display:flex;flex-direction:column;gap:5px}
+        .form-group label{font-size:13px;font-weight:500;color:var(--text)}
+        .form-group label .req{color:var(--error);margin-left:2px}
+        .form-group input,.form-group select,.form-group textarea{padding:9px 12px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border .2s,box-shadow .2s}
+        .form-group input:focus,.form-group select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,58,92,.08)}
+        .form-group.has-error input,.form-group.has-error select{border-color:var(--error)}
+        .form-group .err-msg{font-size:11px;color:var(--error);display:none}
+        .form-group.has-error .err-msg{display:block}
+
+        .room-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+        .room-pick-card{border:2px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;transition:all .2s;background:var(--white)}
+        .room-pick-card:hover{border-color:var(--blue);background:var(--blue-light)}
+        .room-pick-card.selected{border-color:var(--blue);background:var(--blue-light)}
+        .rpc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+        .rpc-name{font-size:14px;font-weight:500;color:var(--blue)}
+        .rpc-badge{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--success-bg);color:var(--success)}
+        .rpc-feats{font-size:11px;color:var(--text-muted);line-height:1.6;margin-bottom:8px}
+        .rpc-price{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--blue)}
+        .rpc-price small{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;color:var(--text-muted)}
+
+        .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .option-card{border:2px solid var(--border);border-radius:var(--radius);padding:14px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+        .option-card:hover{border-color:var(--gold)}
+        .option-card.selected{border-color:var(--gold);background:var(--gold-light)}
+        .option-card input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
+        .option-icon{font-size:22px}
+        .option-info .opt-name{font-size:13px;font-weight:500;color:var(--text)}
+        .option-info .opt-price{font-size:11px;color:var(--text-muted)}
+
+        .form-actions{display:flex;gap:10px;margin-top:6px}
+        .btn-next{flex:1;padding:12px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s}
+        .btn-next:hover{background:var(--blue-mid)}
+        .btn-back{padding:12px 20px;background:transparent;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-muted);cursor:pointer;transition:all .2s}
+        .btn-back:hover{border-color:var(--blue);color:var(--blue)}
+
+        .alert{padding:12px 14px;border-radius:8px;font-size:13px;display:none;margin-bottom:14px;gap:8px;line-height:1.5}
+        .alert.show{display:flex}
+        .alert-error{background:var(--error-bg);color:var(--error);border:1px solid #f7c1c1}
+
+        .recap-block{background:var(--cream);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+        .recap-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text-mid);padding:5px 0;border-bottom:1px solid var(--border)}
+        .recap-row:last-child{border-bottom:none}
+        .recap-row strong{color:var(--text)}
+
+        .resa-summary{width:300px;flex-shrink:0;position:sticky;top:88px}
+        .summary-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+        .sum-header{background:var(--blue);padding:16px 18px}
+        .sum-header h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:#fff;margin-bottom:2px}
+        .sum-header p{font-size:12px;color:rgba(255,255,255,.6)}
+        .sum-room-thumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#c8dff5,#a0c4e8)}
+        .sum-body{padding:16px}
+        .sum-row{display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);padding:5px 0;border-bottom:1px solid var(--border)}
+        .sum-row:last-of-type{border-bottom:none}
+        .sum-row strong{color:var(--text)}
+        .sum-total{padding:14px 16px;background:var(--blue-light);border-top:1px solid var(--border)}
+        .sum-total-row{display:flex;justify-content:space-between;align-items:center}
+        .sum-total-label{font-size:13px;color:var(--blue);font-weight:500}
+        .sum-total-val{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--blue)}
+        .sum-nights{font-size:11px;color:var(--text-muted);margin-top:2px;text-align:right}
+
+        .success-wrap{text-align:center;padding:3rem 2rem}
+        .success-icon{font-size:56px;margin-bottom:1rem;display:block}
+        .success-wrap h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;color:var(--blue);margin-bottom:10px}
+        .success-wrap p{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:1.5rem}
+        .success-ref{display:inline-block;background:var(--gold-light);border:1px solid var(--gold);border-radius:8px;padding:12px 24px;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold-dark);margin-bottom:1.5rem}
+        .success-ref small{font-family:'DM Sans',sans-serif;font-size:11px;display:block;color:var(--text-muted);margin-bottom:2px}
+
+        /* Message si aucune chambre disponible */
+        .no-rooms{text-align:center;padding:40px 20px;color:var(--text-muted)}
+        .no-rooms .nr-icon{font-size:48px;margin-bottom:12px}
+        .no-rooms p{font-size:14px;line-height:1.7}
+
+        @media(max-width:900px){
+            .resa-layout{flex-direction:column}
+            .resa-summary{width:100%;position:static}
+            .form-grid{grid-template-columns:1fr}
+            .form-grid .full{grid-column:1}
+            .options-grid{grid-template-columns:1fr}
+        }
